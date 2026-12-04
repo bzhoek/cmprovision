@@ -1,7 +1,7 @@
 //! Interactive administration commands, replacing `artisan auth:create-user` and
 //! `artisan ethernetswitch:configure`.
 
-use std::io::{BufRead, Write};
+use std::io::{BufRead, IsTerminal, Write};
 
 use anyhow::Result;
 
@@ -29,6 +29,10 @@ impl Prompt for Terminal {
     }
 
     fn secret(&mut self, question: &str) -> Result<String> {
+        // Piped input, like `artisan auth:create-user` accepted, lets provisioning scripts create users.
+        if !std::io::stdin().is_terminal() {
+            return self.ask(question);
+        }
         Ok(rpassword::prompt_password(format!("{question}: "))?)
     }
 
