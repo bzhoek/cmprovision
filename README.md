@@ -1,5 +1,10 @@
 # Raspberry Pi Compute Module Provisioning System #
 
+This is a Rust rewrite of the original PHP program which was affected by PHP2Shell (CVE-2026-109618 and 
+CVE-2026-109619) and could not be upgraded to a patched version of PHP.
+
+---
+
 Web application to mass program compute modules; designed to run on a Raspberry Pi 4. Compute Module 3, 3+ and 4 are supported out-of-the-box.
 Pi 4 boards can also be provisioned, but that requires that network boot is enabled in EEPROM settings first.
 
